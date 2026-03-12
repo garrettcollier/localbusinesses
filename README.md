@@ -37,43 +37,6 @@ Key sections inside `index.html`:
 
 ---
 
-## 💼 Services & Pricing (as shown on site)
-
-### Landing Page Funnels – *Starting at $2,500*
-- Conversion-focused single page
-- Lead capture form with notifications
-- Analytics & tracking included
-- Optional CRM integration
-
-### Business Websites – *Starting at $1,500*
-- 3–5 page professional site
-- Mobile-first, SEO-friendly
-- Includes contact form (email only)
-- Expandable with add-ons
-
-### Hosting & Maintenance – *$50–$100/month*
-- Hosting with SSL
-- Monthly content edits
-- Analytics monitoring
-- DNS and form routing support
-
-### Add-ons & Integrations
-- CRM Integration (HubSpot, Pipedrive, Mailchimp, Salesforce) — $500–$1,000
-- Extra pages — $200 each
-- Google Business Profile setup — $200
-- Analytics upgrade — $100
-- Testimonials/Gallery — $50 per section
-- Advanced automations — custom quote
-
-### Optimization Retainer – *$500–$1,500/month*
-- Monthly reports
-- A/B testing
-- Heatmap & session review
-- Conversion optimization
-- Strategy calls
-
----
-
 ## 🚀 Deployment
 
 The site is fully static and deployed on GitHub Pages.
