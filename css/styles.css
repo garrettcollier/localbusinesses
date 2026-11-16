@@ -4999,6 +4999,7 @@ html.no-csstransitions .s-hero__content {
     --color-civic: #4db6ac;
     --color-nonprofit: #d5a84f;
     --color-ai: #7ea7ff;
+    --color-text: #b6bdc7;
 }
 
 h1,
@@ -5008,7 +5009,12 @@ h1,
 }
 
 .s-header__content {
-    height: 7.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    height: 8.8rem;
+    padding: 0 5rem 0 15.2rem;
 }
 
 .s-header__logo {
@@ -5022,29 +5028,42 @@ h1,
 }
 
 .s-header__nav-wrap {
-    padding-left: 15.2rem;
-    padding-right: 24rem;
+    padding: 0;
+    min-width: 0;
 }
 
 .s-header__nav {
-    font-size: .95rem;
-    line-height: 7.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    font-size: 1.4rem;
+    line-height: 1.5;
     padding-top: 0;
     padding-bottom: 0;
-    letter-spacing: .16em;
+    letter-spacing: .06em;
     white-space: nowrap;
 }
 
 .s-header__nav li {
-    margin: 0 .9rem;
+    margin: 0;
+}
+
+.s-header__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 4.4rem;
+    color: #d6dae1;
 }
 
 .s-header__content .btn {
     --btn-height: 4.8rem;
-    right: 5rem;
+    position: static;
+    flex-shrink: 0;
+    transform: none;
+    min-height: 4.4rem;
     padding: 0 2.2rem;
-    font-size: .95rem;
-    letter-spacing: .24em;
+    font-size: 1.2rem;
+    letter-spacing: .12em;
 }
 
 .s-header__content .btn svg {
@@ -5054,14 +5073,19 @@ h1,
 }
 
 .s-hero {
-    min-height: 72rem;
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: max(72rem, 100vh);
+    min-height: max(72rem, 100svh);
 }
 
 .s-hero__content {
+    height: auto;
     -ms-flex-align: center;
     -webkit-box-align: center;
     align-items: center;
-    padding-top: 12rem;
+    padding-top: 16rem;
     padding-bottom: 8rem;
 }
 
@@ -5081,6 +5105,7 @@ h1,
 
 .s-hero__content-about {
     padding-left: 0;
+    padding-right: 0;
     max-width: 82rem;
 }
 
@@ -5123,7 +5148,7 @@ h1,
     padding: 0 2.4rem;
     font-size: 1.1rem;
     letter-spacing: .26em;
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .hero-proof {
@@ -5272,8 +5297,12 @@ h1,
 
 .s-contact__email {
     margin-top: var(--vspace-1);
-    font-size: var(--text-xxl);
-    line-height: var(--vspace-1_5);
+    font-size: clamp(1.7rem, 5.5vw, 4rem);
+    line-height: 1.5;
+}
+
+.s-contact__email a {
+    white-space: nowrap;
 }
 
 .s-footer {
@@ -5315,13 +5344,17 @@ h1,
     color: var(--color-gray-6);
 }
 
+.ss-copyright span {
+    display: inline;
+}
+
 .ss-copyright span::after {
     display: none;
 }
 
 @media screen and (max-width: 1400px) {
     .s-header__logo {
-        left: 4rem;
+        left: 3rem;
     }
 
     .s-header__logo img {
@@ -5329,45 +5362,117 @@ h1,
         height: 6.6rem;
     }
 
-    .s-header__nav-wrap {
-        padding-left: 12.8rem;
-        padding-right: 19rem;
+    .s-header__content {
+        padding-left: 12rem;
+        padding-right: 3rem;
     }
 
     .s-header__nav {
-        font-size: .9rem;
-        letter-spacing: .13em;
-    }
-
-    .s-header__nav li {
-        margin: 0 .55rem;
+        gap: 1.4rem;
     }
 
     .s-header__content .btn {
-        right: 3rem;
         padding: 0 1.5rem;
-        letter-spacing: .2em;
-    }
-}
-
-@media screen and (max-width: 1180px) {
-    .s-header__nav-wrap {
-        padding-left: 13rem;
-        padding-right: 2rem;
-    }
-
-    .s-header__content .btn {
-        display: none;
     }
 }
 
 @media screen and (max-width: 900px) {
-    .s-header__content .btn {
-        display: flex;
+    .ss-go-top {
+        display: none;
+    }
+
+    .s-header__menu-toggle {
+        width: 4.4rem;
+        height: 4.4rem;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        color: white;
+    }
+
+    .s-header__menu-toggle:hover,
+    .s-header__menu-toggle:focus {
+        background: transparent;
+        border: 0;
+        color: white;
+    }
+
+    .s-header__content {
+        display: block;
+        height: auto;
+        max-height: 100vh;
+        max-height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 10rem 3rem 3rem;
+        background: var(--color-gray-19);
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-1rem);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+
+    .menu-is-open .s-header {
+        position: fixed;
+        top: var(--vspace-0_5);
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-is-open .s-header::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--vspace-0_5) * -1);
+        left: 0;
+        width: 100%;
+        height: 10rem;
+        z-index: 100;
+        background: var(--color-gray-19);
+    }
+
+    .menu-is-open .s-header__content {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+
+    .s-header__nav-wrap,
+    .menu-is-open .s-header__nav-wrap {
+        padding: 0;
+        transform: none;
+        opacity: 1;
+        visibility: inherit;
+        transition: none;
     }
 
     .s-header__nav {
+        display: block;
+        font-size: 1.7rem;
+        line-height: 1.5;
         white-space: normal;
+    }
+
+    .s-header__nav li {
+        margin: 0;
+    }
+
+    .s-header__nav a {
+        min-height: 5.2rem;
+    }
+
+    .s-header__content .btn,
+    .menu-is-open .s-header__content .btn {
+        display: flex;
+        margin-top: 2rem;
+        transform: none;
+        opacity: 1;
+        visibility: inherit;
+        transition: none;
     }
 
     .s-hero__content h1 {
@@ -5381,7 +5486,6 @@ h1,
 
     .hero-actions .btn {
         width: auto;
-        margin-bottom: var(--vspace-0_5);
     }
 
     .principles-grid {
@@ -5402,7 +5506,7 @@ h1,
     }
 
     .hero-actions {
-        display: block;
+        flex-direction: column;
     }
 
     .hero-actions .btn {
@@ -5418,8 +5522,35 @@ h1,
         line-height: var(--vspace-1_25);
     }
 
-    .s-contact__email {
-        font-size: var(--text-xl);
-        line-height: var(--vspace-1_25);
+}
+
+/* Keep keyboard navigation visible on links, including template buttons. */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* In-page navigation focuses destinations without outlining the whole section. */
+section[tabindex="-1"]:focus,
+body[tabindex="-1"]:focus {
+    outline: none;
+}
+
+/* Reveal content without motion when requested by the visitor. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
     }
+}
+
+/* Animate feedback colors, not font sizes or geometry during a resize. */
+a,
+button,
+.btn {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
 }

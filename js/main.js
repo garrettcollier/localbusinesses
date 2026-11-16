@@ -12,6 +12,7 @@
                 mailChimpURL   : ''   // mailchimp url
                 };
     const $WIN = $(window);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 
     // Add the User Agent to the <html>
@@ -62,12 +63,12 @@
     const ssMoveHeader = function () {
 
         const $hero = $('.s-hero'),
-              $hdr = $('.s-header'),
-              triggerHeight = $hero.outerHeight() - 170;
+              $hdr = $('.s-header');
 
 
         $WIN.on('scroll', function () {
 
+            const triggerHeight = $hero.outerHeight() - 170;
             let loc = $WIN.scrollTop();
 
             if (loc > triggerHeight) {
@@ -102,27 +103,44 @@
         const $headerContent = $('.s-header__content');
         const $siteBody = $("body");
 
-        $toggleButton.on('click', function(event){
-            event.preventDefault();
-            $toggleButton.toggleClass('is-clicked');
-            $siteBody.toggleClass('menu-is-open');
-        });
+        const setMenuOpen = function(open) {
+            $toggleButton.toggleClass('is-clicked', open)
+                .attr('aria-expanded', String(open))
+                .attr('aria-label', open ? 'Close menu' : 'Open menu');
+            $siteBody.toggleClass('menu-is-open', open);
+        };
 
-        $headerContent.find('.s-header__nav a, .btn').on("click", function() {
-
-            // at 900px and below
-            if (window.matchMedia('(max-width: 900px)').matches) {
-                $toggleButton.toggleClass('is-clicked');
-                $siteBody.toggleClass('menu-is-open');
+        $toggleButton.on('click', function() {
+            const open = !$siteBody.hasClass('menu-is-open');
+            setMenuOpen(open);
+            if (open) {
+                $headerContent.scrollTop(0);
+                $headerContent.find('.s-header__nav a').first().trigger('focus');
             }
         });
 
-        $WIN.on('resize', function() {
+        $headerContent.find('.s-header__nav a, .btn').on('click', function() {
+            setMenuOpen(false);
+        });
 
-            // above 900px
+        $(document).on('keydown', function(event) {
+            if (event.key === 'Escape' && $siteBody.hasClass('menu-is-open')) {
+                setMenuOpen(false);
+                $toggleButton.trigger('focus');
+            }
+        });
+
+        $(document).on('click', function(event) {
+            if (!$(event.target).closest('.s-header').length) setMenuOpen(false);
+        });
+
+        $('.s-header').on('focusout', function(event) {
+            if (!this.contains(event.relatedTarget)) setMenuOpen(false);
+        });
+
+        $WIN.on('resize', function() {
             if (window.matchMedia('(min-width: 901px)').matches) {
-                if ($siteBody.hasClass("menu-is-open")) $siteBody.removeClass("menu-is-open");
-                if ($toggleButton.hasClass("is-clicked")) $toggleButton.removeClass("is-clicked");
+                setMenuOpen(false);
             }
         });
 
@@ -253,7 +271,9 @@
             easing: 'ease-in-out',
             delay: 300,
             once: true,
-            disable: 'mobile'
+            disable: function() {
+                return reducedMotion.matches || window.matchMedia('(max-width: 900px)').matches;
+            }
         });
 
     };
@@ -278,14 +298,22 @@
         $('.smoothscroll').on('click', function (e) {
             const target = this.hash;
             const $target = $(target);
+            if (!$target.length) return;
             
             e.preventDefault();
             e.stopPropagation();
 
             $('html, body').stop().animate({
                 'scrollTop': $target.offset().top
-            }, cfg.scrollDuration, 'swing').promise().done(function () {
+            }, reducedMotion.matches ? 0 : cfg.scrollDuration, 'swing').promise().done(function () {
                 window.location.hash = target;
+                // Move keyboard focus to the destination after closing the menu.
+                const destination = $target[0];
+                if (!destination.hasAttribute('tabindex')) {
+                    destination.setAttribute('tabindex', '-1');
+                    $target.one('blur', function() { destination.removeAttribute('tabindex'); });
+                }
+                destination.focus({ preventScroll: true });
             });
         });
 
